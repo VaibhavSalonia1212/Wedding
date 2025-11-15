@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanya & Vaibhav Wedding Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f3f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, rgba(199, 183, 211, 0.95), rgba(164, 142, 180, 0.95));
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(139, 90, 140, 0.2);
+            z-index: 1000;
+            padding: 15px 30px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1rem;
+            padding: 8px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 215, 0, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding-top: 80px;
+            min-height: 100vh;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Welcome Page */
+        .welcome-section {
+            background: linear-gradient(180deg, #e8d5f2 0%, #c7b3d6 50%, #a48eb4 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="100" fill="rgba(255,215,0,0.05)">❀</text></svg>');
+            animation: float-pattern 20s linear infinite;
+        }
+
+        @keyframes float-pattern {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 100px) rotate(360deg); }
+        }
+
+        .welcome-content {
+            max-width: 850px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 243, 255, 0.95));
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(139, 90, 140, 0.3);
+            position: relative;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .ganesh-symbol {
+            font-size: 3rem;
+            color: #8b5a8c;
+            margin-bottom: 20px;
+        }
+
+        .welcome-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .welcome-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #6b4c7a;
+            margin-bottom: 25px;
+        }
+
+        .hindi-text {
+            font-size: 1.3rem;
+            color: #8b5a8c;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .welcome-dates {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .date-card {
+            background: linear-gradient(135deg, #c7b3d6, #a48eb4);
+            padding: 25px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(139, 90, 140, 0.3);
+            transition: transform 0.3s ease;
+            border: 2px solid rgba(255, 215, 0, 0.4);
+        }
+
+        .date-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(139, 90, 140, 0.4);
+        }
+
+        .date-card h3 {
+            color: #FFD700;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .date-card p {
+            color: #fff;
+            font-size: 1rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Mehndi Page Specific */
+        #mehndi {
+            background: linear-gradient(180deg, #4a69bd 0%, #3c5ba9 50%, #2e4d95 100%);
+            position: relative;
+        }
+
+        #mehndi::before {
+            content: '🪔';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.05;
+            top: 10%;
+            left: 5%;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        #mehndi::after {
+            content: '🎨';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.05;
+            bottom: 10%;
+            right: 5%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Wedding Page Specific */
+        #wedding {
+            background: linear-gradient(180deg, #c7b3d6 0%, #b19dc7 50%, #9b87b8 100%);
+            position: relative;
+        }
+
+        #wedding::before {
+            content: '🌸';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.05;
+            top: 15%;
+            right: 10%;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        #wedding::after {
+            content: '💐';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.05;
+            bottom: 15%;
+            left: 10%;
+            animation: float 12s ease-in-out infinite reverse;
+        }
+
+        /* Image Container */
+        .image-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-image {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            border-radius: 25px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+            margin: 30px auto;
+            transition: transform 0.3s ease;
+            border: 5px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .event-image:hover {
+            transform: scale(1.03);
+        }
+
+        /* RSVP Section */
+        .rsvp-section {
+            background: linear-gradient(135deg, #e8d5f2 0%, #c7b3d6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .rsvp-section::before {
+            content: '💌';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .rsvp-content {
+            max-width: 700px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 243, 255, 0.95));
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(139, 90, 140, 0.3);
+            text-align: center;
+            position: relative;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .rsvp-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .rsvp-text {
+            font-size: 1.15rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .rsvp-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #6b4c7a;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rsvp-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .rsvp-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .rsvp-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Event Info Boxes */
+        .event-info {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .event-info h3 {
+            font-family: 'Playfair Display', serif;
+            color: #6b4c7a;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .event-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        #mehndi .detail-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #4a69bd, #3c5ba9);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            color: white;
+        }
+
+        #wedding .detail-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #c7b3d6, #a48eb4);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            color: white;
+        }
+
+        .detail-item h4 {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .detail-item p {
+            font-size: 1rem;
+            line-height: 1.5;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Decorative Elements */
+        .decorative-border {
+            width: 250px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, #FFA500, #FFD700, transparent);
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .decorative-border::before,
+        .decorative-border::after {
+            content: '✦';
+            position: absolute;
+            color: #FFD700;
+            font-size: 1.5rem;
+            top: -12px;
+        }
+
+        .decorative-border::before {
+            left: -15px;
+        }
+
+        .decorative-border::after {
+            right: -15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-title {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+
+            .welcome-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .welcome-dates {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .event-details {
+                grid-template-columns: 1fr;
+            }
+
+            .rsvp-title {
+                font-size: 2rem;
+            }
+
+            .rsvp-button {
+                font-size: 1rem;
+                padding: 15px 35px;
+            }
+        }
+
+        /* Floral decorations */
+        .floral-decoration {
+            position: absolute;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,150 L0,150 Z" fill="rgba(255,215,0,0.05)"/></svg>');
+            bottom: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="nav-container">
+            <div class="nav-title">Sanya & Vaibhav</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" onclick="showPage('home')">Home</a></li>
+                <li><a href="#mehndi" class="nav-link" onclick="showPage('mehndi')">Mehndi</a></li>
+                <li><a href="#wedding" class="nav-link" onclick="showPage('wedding')">Wedding</a></li>
+                <li><a href="#rsvp" class="nav-link" onclick="showPage('rsvp')">RSVP</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Welcome/Home Page -->
+    <section id="home" class="page-section active welcome-section">
+        <div class="welcome-content">
+            <div class="ganesh-symbol">🕉️</div>
+            <h1 class="welcome-title">Sanya & Vaibhav</h1>
+            <h2 class="welcome-subtitle">Are Getting Married!</h2>
+            <p class="hindi-text">॥ शुभ विवाह ॥</p>
+            <div class="decorative-border"></div>
+            <p class="welcome-text">
+                With the blessings of the Almighty and our elders, we joyfully invite you to witness 
+                and celebrate the union of two hearts, two families, and two souls becoming one.
+            </p>
+            <div class="welcome-dates">
+                <div class="date-card">
+                    <h3>✨ Mehndi & Cocktails</h3>
+                    <p>Saturday, November 29, 2025</p>
+                    <p>5:00 PM Onwards</p>
+                </div>
+                <div class="date-card">
+                    <h3>💍 Wedding Ceremony</h3>
+                    <p>Sunday, November 30, 2025</p>
+                    <p>6:00 PM - 8:00 PM</p>
+                </div>
+            </div>
+            <div class="decorative-border"></div>
+            <p style="color: #8b5a8c; font-size: 1.2rem; font-style: italic; margin-top: 30px;">
+                "Where there is love, there is life" - Mahatma Gandhi
+            </p>
+        </div>
+        <div class="floral-decoration"></div>
+    </section>
+
+    <!-- Mehndi Page -->
+    <section id="mehndi" class="page-section">
+        <div class="image-container">
+            <h2 class="page-title">Mehndi & Cocktail Celebration</h2>
+            <img src="https://i.postimg.cc/DWR716RN/4.png" alt="Mehndi and Cocktail Celebration" class="event-image">
+            <div class="event-info">
+                <h3>🎨 Let's Celebrate Together! 🎉</h3>
+                <div class="event-details">
+                    <div class="detail-item">
+                        <h4>📅 Date & Day</h4>
+                        <p>Saturday<br>November 29, 2025</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>🕐 Time</h4>
+                        <p>5:00 PM Onwards<br>Evening of Fun & Festivities</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>👗 Dress Code</h4>
+                        <p>Colorful Traditional Attire<br>Bright & Festive Colors</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>🎭 Highlights</h4>
+                        <p>Mehndi Artists • Music • Dance<br>Cocktails • Traditional Games</p>
+                    </div>
+                </div>
+                <div class="decorative-border"></div>
+                <p style="text-align: center; color: #fff; font-size: 1.15rem; margin-top: 25px; font-style: italic;">
+                    "Come with your dancing shoes and hearts full of joy!"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Page -->
+    <section id="wedding" class="page-section">
+        <div class="image-container">
+            <h2 class="page-title">The Wedding Ceremony</h2>
+            <img src="https://i.postimg.cc/kRm9p4JQ/3.png" alt="Wedding Ceremony" class="event-image">
+            <div class="event-info">
+                <h3>💕 Two Hearts Become One 💕</h3>
+                <div class="event-details">
+                    <div class="detail-item">
+                        <h4>📅 Wedding Day</h4>
+                        <p>Sunday<br>November 30, 2025</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>📍 Venue</h4>
+                        <p>5010 Valley Wind Ct<br>Spring, TX 77386</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>🕕 Baraat & Ceremony</h4>
+                        <p>6:00 PM - 8:00 PM<br>Traditional Wedding Rituals</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>🍽️ Reception</h4>
+                        <p>8:00 PM Onwards<br>Dinner, Dancing & Celebrations</p>
+                    </div>
+                </div>
+                <div class="decorative-border"></div>
+                <p style="text-align: center; color: #6b4c7a; font-size: 1.15rem; margin-top: 25px;">
+                    <span style="font-size: 1.3rem;">॥ मंगलम् भगवान विष्णु ॥</span><br>
+                    May Lord Vishnu bless this union with eternal happiness
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Page -->
+    <section id="rsvp" class="page-section rsvp-section">
+        <div class="rsvp-content">
+            <h2 class="rsvp-title">Join Our Celebration</h2>
+            <p class="hindi-text" style="color: #8b5a8c;">॥ आपका स्वागत है ॥</p>
+            <p class="rsvp-text">
+                Your presence at our wedding would mean the world to us.<br>
+                Please take a moment to confirm your attendance so we can<br>
+                make sure to save you a seat at our celebration of love.
+            </p>
+            <div class="decorative-border"></div>
+            <a href="https://forms.google.com/create" target="_blank" class="rsvp-button">
+                ✉️ RSVP Now
+            </a>
+            <p style="color: #999; font-size: 0.95rem; margin-top: 30px;">
+                Kindly respond by November 1, 2025
+            </p>
+            <div class="decorative-border"></div>
+            <p style="color: #6b4c7a; font-size: 1rem; margin-top: 20px;">
+                <strong>For any questions, reach out to us:</strong><br>
+                📧 sanyaandvaibhav2025@gmail.com<br>
+                📱 +1 (XXX) XXX-XXXX
+            </p>
+            <p style="color: #8b5a8c; font-size: 1.1rem; margin-top: 30px; font-style: italic;">
+                "We can't wait to celebrate with you!"
+            </p>
+        </div>
+    </section>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(pageId).classList.add('active');
+
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + pageId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Smooth scroll behavior for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+            });
+        });
+
+        // Add floating animation to decorative elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Optional: Add sparkle effects or other animations
+        });
+    </script>
+</body>
+</html>
